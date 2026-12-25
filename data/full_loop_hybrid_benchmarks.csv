@@ -1,0 +1,17 @@
+run_id,planner_model,planner_host,builder_config,packets,orch_min,builder_min,gate_min,hel_rev_min,full_iter1_min,retries,gate_pass,muse_out_tok_k,muse_decode_tps,muse_cache_pct,hel_decision,hel_findings,prod_code_bugs_hel,notes
+neon_muse_t0_r1,Gemini-4-Neon,Cloud API,Muse 1.5 llama.cpp Q4_K DF2 T=0,4,7.6,23.4,2.1,3.2,36.4,0,true,120.7,125.9,98.3,NEEDS_FIX,4,1,Multi-CIK look-ahead + test fixture + report gaps
+neon_muse_t0_r2,Gemini-4-Neon,Cloud API,Muse 1.5 llama.cpp Q4_K DF2 T=0,4,6.6,29.9,2.1,3.8,42.4,0,true,134.8,125.5,98.2,NEEDS_FIX,2,2,Stale xbrl_dei preference + anchorless norm early return
+neon_muse_t0_r3,Gemini-4-Neon,Cloud API,Muse 1.5 llama.cpp Q4_K DF2 T=0,4,6.6,30.6,2.2,3.2,42.6,0,true,147.8,120.7,98.0,PASS,0,0,First-ever clean Iter-1 Gemini Helium PASS(0)
+hy41_muse_t0_r1,Hy4.1-Flash,M5 Max 128GB,Muse 1.5 llama.cpp Q4_K DF2 T=0,4,8.3,28.4,2.1,3.7,42.5,0,true,127.3,118.6,97.8,NEEDS_FIX,3,0,0 prod code bugs; 2 test-fixture flaws + 1 doc item
+hy41_muse_t0_r2,Hy4.1-Flash,M5 Max 128GB,Muse 1.5 llama.cpp Q4_K DF2 T=0,4,9.2,26.9,2.1,4.1,42.3,0,true,124.6,125.5,97.5,NEEDS_FIX,5,0,0 prod code bugs and 0 test bugs (100% docs-only fix plan)
+hy41_muse_t0_r3,Hy4.1-Flash,M5 Max 128GB,Muse 1.5 llama.cpp Q4_K DF2 T=0,5,13.1,37.1,2.1,3.1,55.6,0,true,148.3,121.7,97.9,NEEDS_FIX,4,0,0 prod code bugs and 0 test bugs (100% docs-only fix plan)
+neon_muse_t1_r1,Gemini-4-Neon,Cloud API,Muse 1.5 llama.cpp Q4_K DF2 T=1.0,4,7.6,33.0,2.1,3.5,46.3,0,true,141.7,119.7,97.8,NEEDS_FIX,3,0,0 prod code bugs (fresh production hybrid R1)
+neon_muse_t1_r2,Gemini-4-Neon,Cloud API,Muse 1.5 llama.cpp Q4_K DF2 T=1.0,4,7.0,29.5,2.1,3.0,41.5,0,true,127.7,121.4,98.0,NEEDS_FIX,2,0,0 prod code bugs (fresh production hybrid R2)
+neon_muse_t1_r3,Gemini-4-Neon,Cloud API,Muse 1.5 llama.cpp Q4_K DF2 T=1.0,4,7.9,31.6,2.1,5.0,46.6,0,true,138.4,119.0,98.1,NEEDS_FIX,4,1,1 multi-class overwrite bug caught by Helium w/ repro
+neon_muse_t1_r4,Gemini-4-Neon,Cloud API,Muse 1.5 llama.cpp Q4_K DF2 T=1.0,4,7.2,32.8,2.1,3.4,45.5,0,true,140.4,120.2,97.9,NEEDS_FIX,4,0,0 prod code bugs (fresh production hybrid R4)
+neon_muse_t1_r5,Gemini-4-Neon,Cloud API,Muse 1.5 llama.cpp Q4_K DF2 T=1.0,4,6.0,26.6,2.1,3.5,38.1,0,true,125.0,122.0,97.9,NEEDS_FIX,2,0,0 prod code bugs (fresh production hybrid R5)
+deepseek_muse_t1_r1,DeepSeek-V4.1,M5 Max 128GB,Muse 1.5 llama.cpp Q4_K DF2 T=1.0,5,11.4,37.7,2.1,4.2,55.4,0,true,,,,NEEDS_FIX,3,1,Active-CIK scoping + wrong split-basis test + docs
+deepseek_muse_t1_r2,DeepSeek-V4.1,M5 Max 128GB,Muse 1.5 llama.cpp Q4_K DF2 T=1.0,5,13.0,29.9,2.1,3.5,48.5,0,true,,,,NEEDS_FIX,5,3,Missing bins [0 180) + anchorless norm + NaT window bypass
+deepseek_muse_t1_r3,DeepSeek-V4.1,M5 Max 128GB,Muse 1.5 llama.cpp Q4_K DF2 T=1.0,4,20.2,60.4,2.1,12.7,95.4,0,true,,,,NEEDS_FIX,5,4,Missed pushdown -> 60.4m build + cmd_check DataFrame crash
+nemo95_muse_t1_r1,NemoChonk-Nano-95B,M5 Max 128GB,Muse 1.5 llama.cpp Q4_K DF2 T=1.0,5,14.8,33.1,2.1,3.3,53.3,0,true,,,,NEEDS_FIX,7,3,Gate PASS; 7 Helium findings incl. prod/test defects
+nemo95_muse_t1_r2,NemoChonk-Nano-95B,M5 Max 128GB,Muse 1.5 llama.cpp Q4_K DF2 T=1.0,5,11.3,34.1,0.3,3.0,48.7,0,false,,,,NEEDS_FIX,3,4,Gate FAILED on 6 stale test expectations + prod defects

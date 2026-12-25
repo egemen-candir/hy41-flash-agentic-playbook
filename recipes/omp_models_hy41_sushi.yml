@@ -1,0 +1,30 @@
+# Drop-in agent model card for Tencent Hy4.1-Flash on Apple M5 Max (128 GB) via Sushi 2.0
+# Place at ~/.omp/agent/models.yml (or pass via your OpenAI-compatible agent harness).
+#
+# Verified Planner/Orchestrator settings (3/3 valid plans, 9.2m median wall, 0 prod bugs
+# downstream on RTX 3090 Muse-Glimmer-1.5, 42.5m median full Iter-1):
+#   - Thinking: --thinking high (uncapped — Hy4.1-Flash naturally stays disciplined at 29-38% think!)
+#   - Compaction: OFF (full 262,144 context window fits cleanly with ~43 GB RAM free)
+#   - Sampling: Tencent recommended T=0.9, top_p=1.0, top_k=0
+#   - Role: PLANNER / ORCHESTRATOR ONLY (do NOT use for code review — 0/8 in Reviewer Shootout)
+
+providers:
+  sushi-hy41-planner:
+    baseUrl: http://<MAC_LAN_IP>:8080/v1
+    api: openai-completions
+    auth: none
+    models:
+      - id: Hy4.1-Flash-Sushi-STQ-4bpw
+        name: Hy4.1-Flash (M5 Max 128GB Sushi 2.0 4bpw DFly2.1 262K kv8)
+        contextWindow: 262144
+        maxTokens: 32768
+        input: [text]
+        reasoning: true
+        compat:
+          supportsDeveloperRole: false
+          supportsReasoningEffort: true
+          supportsToolChoice: false
+          extraBody:
+            temperature: 0.9
+            top_p: 1.0
+            top_k: 0

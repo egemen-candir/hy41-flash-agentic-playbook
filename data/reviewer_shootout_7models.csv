@@ -1,0 +1,21 @@
+reviewer_id,model,host,engine,target_build,rev_wall_min,decision,reported_findings,critical_bugs_caught,critical_bugs_total,false_pass,decode_tps,ram_gb,notes
+neon_r1,Gemini-4-Neon,Cloud API,agy,build_r1,7.4,NEEDS_FIX,5,2,2,false,,,Caught multi-CIK look-ahead and split-basis/summary bug
+neon_r2,Gemini-4-Neon,Cloud API,agy,build_r2,6.8,NEEDS_FIX,3,2,2,false,,,Caught RangeIndex dict bug and split-basis test bug
+neon_r3,Gemini-4-Neon,Cloud API,agy,build_r3,8.2,NEEDS_FIX,4,3,4,false,,,Caught R4 norm O(NxM) loop and EB assertion (7/8 total)
+sol_r2,GPT-6.1-Sol,Cloud API,codex,build_r2,6.5,NEEDS_FIX,4,2,2,false,,,R1 hit API quota; caught both R2 critical bugs
+sol_r3,GPT-6.1-Sol,Cloud API,codex,build_r3,8.2,NEEDS_FIX,6,3,4,false,,,Caught R4 norm R1.2 ref and EB assertion (5/6 R2-R3)
+hel_r1,Gemini-Helium,Cloud API,agy,build_r1,3.6,NEEDS_FIX,3,2,2,false,,,Caught both critical R1 bugs in 3.6m
+hel_r2,Gemini-Helium,Cloud API,agy,build_r2,3.1,NEEDS_FIX,5,1,2,false,,,Caught RangeIndex bug breaking both scripts in 3.1m
+hel_r3,Gemini-Helium,Cloud API,agy,build_r3,3.3,NEEDS_FIX,5,1,4,false,,,Caught EB assertion (4/8 total in 3.3m med; best speed/recall)
+deepseek_r1,DeepSeek-V4.1,M5 Max 128GB,Sushi v1.11,build_r1,25.1,PASS,0,0,2,true,58.0,115.9,FALSE PASS; missed multi-CIK look-ahead
+deepseek_r2,DeepSeek-V4.1,M5 Max 128GB,Sushi v1.11,build_r2,24.1,NEEDS_FIX,3,0,2,false,58.9,115.9,Doc findings only; missed RangeIndex script bug
+deepseek_r3,DeepSeek-V4.1,M5 Max 128GB,Sushi v1.11,build_r3,27.7,NEEDS_FIX,5,3,4,false,58.0,115.9,Strong R3 w/ live repros (3/8 total; complementary to Helium)
+hyd_r1,Gemini-4-Hydrogen,Cloud API,agy,build_r1,2.9,PASS,0,0,2,true,,,FALSE PASS; missed multi-CIK look-ahead
+hyd_r2,Gemini-4-Hydrogen,Cloud API,agy,build_r2,3.2,NEEDS_FIX,4,2,2,false,,,Caught both R2 critical bugs
+hyd_r3,Gemini-4-Hydrogen,Cloud API,agy,build_r3,3.7,NEEDS_FIX,1,1,4,false,,,Caught EB assertion (3/8 total)
+nemo95_r1,NemoChonk-Nano-95B,M5 Max 128GB,Sushi v1.11,build_r1,17.3,NEEDS_FIX,3,1,2,false,87.6,55.0,Caught multi-CIK look-ahead
+nemo95_r2,NemoChonk-Nano-95B,M5 Max 128GB,Sushi v1.11,build_r2,15.2,NEEDS_FIX,4,0,2,false,84.7,55.0,Missed both R2 critical bugs
+nemo95_r3,NemoChonk-Nano-95B,M5 Max 128GB,Sushi v1.11,build_r3,21.1,NEEDS_FIX,4,0,4,false,83.8,55.0,Missed all 4 R3 critical bugs (1/8 total)
+hy41_r1,Hy4.1-Flash,M5 Max 128GB,Sushi 2.0,build_r1,11.4,NEEDS_FIX,3,0,2,false,72.3,85.1,Audited report/scan counts cleanly; missed both R1 code bugs
+hy41_r2,Hy4.1-Flash,M5 Max 128GB,Sushi 2.0,build_r2,10.4,PASS,0,0,2,true,71.4,85.2,FALSE PASS; missed RangeIndex bug breaking both scripts
+hy41_r3,Hy4.1-Flash,M5 Max 128GB,Sushi 2.0,build_r3,11.4,NEEDS_FIX,1,0,4,false,72.0,85.2,Line-number typo only; missed all 4 R3 code/test bugs (0/8 total)

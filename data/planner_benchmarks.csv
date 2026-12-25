@@ -1,0 +1,28 @@
+run_id,model,config,host,engine,ctx_limit,plan_wall_min,packets,plan_kb,turns,out_tok_k,think_pct,max_ctx_k,decode_tps,tok_per_step,ram_gb,explicit_pyarrow_filter,plan_valid,notes
+neon_ctrl_r1,Gemini-4-Neon,high_uncapped,Cloud API,agy,cloud,7.6,4,60.7,,,,,,,,true,true,Controlled baseline plan R1
+neon_ctrl_r2,Gemini-4-Neon,high_uncapped,Cloud API,agy,cloud,6.6,4,58.7,,,,,,,,true,true,Controlled baseline plan R2
+neon_ctrl_r3,Gemini-4-Neon,high_uncapped,Cloud API,agy,cloud,6.6,4,51.7,,,,,,,,true,true,Controlled baseline plan R3
+neon_prod_r1,Gemini-4-Neon,high_uncapped,Cloud API,agy,cloud,7.6,4,57.5,,,,,,,,true,true,Fresh hybrid production plan R1
+neon_prod_r2,Gemini-4-Neon,high_uncapped,Cloud API,agy,cloud,7.0,4,56.9,,,,,,,,true,true,Fresh hybrid production plan R2
+neon_prod_r3,Gemini-4-Neon,high_uncapped,Cloud API,agy,cloud,7.9,4,58.6,,,,,,,,true,true,Fresh hybrid production plan R3
+neon_prod_r4,Gemini-4-Neon,high_uncapped,Cloud API,agy,cloud,7.2,4,53.5,,,,,,,,true,true,Fresh hybrid production plan R4
+neon_prod_r5,Gemini-4-Neon,high_uncapped,Cloud API,agy,cloud,6.0,4,54.5,,,,,,,,true,true,Fresh hybrid production plan R5
+hy41_high_r1,Hy4.1-Flash,high_uncapped_4bpw_dfly21,M5 Max 128GB,Sushi 2.0,262144,8.3,4,39.0,30,27.1,35.9,164.5,77.8,3.87,84.9,false,true,512/512 experts resident + NVMe Engram; warned on 22.8M rows
+hy41_high_r2,Hy4.1-Flash,high_uncapped_4bpw_dfly21,M5 Max 128GB,Sushi 2.0,262144,9.2,4,48.1,20,29.0,37.7,171.4,73.5,3.66,85.1,true,true,512/512 experts resident + NVMe Engram; explicit filters
+hy41_high_r3,Hy4.1-Flash,high_uncapped_4bpw_dfly21,M5 Max 128GB,Sushi 2.0,262144,13.1,5,48.6,33,49.1,28.6,190.9,78.8,4.25,85.3,true,true,512/512 experts resident + NVMe Engram; 5-packet split
+qwen4_35b_tb8k_r1,Qwen4-35B-A3B,high_tb8192_iq8_mtp,M5 Max 128GB,oMLX,262144,7.8,5,47.0,17,43.9,57.1,163.0,,,,true,true,BF16 PLE + MTP ON + 8K think budget
+qwen4_35b_tb8k_r2,Qwen4-35B-A3B,high_tb8192_iq8_mtp,M5 Max 128GB,oMLX,262144,11.4,5,45.2,24,63.6,70.6,177.5,,,,true,true,BF16 PLE + MTP ON + 8K think budget
+qwen4_35b_tb8k_r3,Qwen4-35B-A3B,high_tb8192_iq8_mtp,M5 Max 128GB,oMLX,262144,10.7,5,54.2,14,60.2,66.4,186.4,,,,true,true,BF16 PLE + MTP ON + 8K think budget
+qwen4_35b_tb8k_r4,Qwen4-35B-A3B,high_tb8192_iq8_mtp,M5 Max 128GB,oMLX,262144,10.4,5,53.9,20,60.5,64.4,182.7,,,,false,true,BF16 PLE + MTP ON + 8K think budget
+nemo95_384k_r1,NemoChonk-Nano-95B,high_uncapped_384k,M5 Max 128GB,Sushi v1.11,393216,13.0,5,35.2,25,51.7,69.7,253.3,84.4,1.46,56.8,false,true,High thinking ratio (70%)
+nemo95_384k_r2,NemoChonk-Nano-95B,high_uncapped_384k,M5 Max 128GB,Sushi v1.11,393216,13.5,5,33.0,35,55.1,75.1,208.6,82.2,1.40,54.0,true,true,High thinking ratio (75%)
+nemo95_384k_r3,NemoChonk-Nano-95B,high_uncapped_384k,M5 Max 128GB,Sushi v1.11,393216,10.1,5,34.9,12,38.5,70.6,201.6,80.7,1.47,54.3,false,true,High thinking ratio (71%)
+nemo95_full_r1,NemoChonk-Nano-95B,high_uncapped_384k,M5 Max 128GB,Sushi v1.11.1,393216,14.8,5,35.2,30,69.0,70.7,263.8,92.0,1.63,54.5,true,true,Paired end-to-end with Muse builder
+nemo95_full_r2,NemoChonk-Nano-95B,high_uncapped_384k,M5 Max 128GB,Sushi v1.11.1,393216,11.3,5,44.5,17,51.6,67.4,215.9,89.7,1.62,54.0,true,true,Paired end-to-end with Muse builder (downstream Gate FAIL)
+deepseek_v41_r1,DeepSeek-V4.1,med_cap4k_262k,M5 Max 128GB,Sushi v1.11.1,262144,11.4,5,43.9,13,29.7,49.3,157.7,59.3,3.25,115.8,false,true,Near 128GB RAM ceiling (115.8 GB)
+deepseek_v41_r2,DeepSeek-V4.1,med_cap4k_262k,M5 Max 128GB,Sushi v1.11.1,262144,13.0,5,43.9,14,32.7,52.3,158.2,61.1,3.23,115.9,true,true,Near 128GB RAM ceiling (115.9 GB)
+deepseek_v41_r3,DeepSeek-V4.1,med_cap4k_262k,M5 Max 128GB,Sushi v1.11.1,262144,20.2,4,47.4,29,60.0,69.8,186.0,60.6,3.14,116.0,false,true,Missed pushdown -> 60.4m downstream Muse tail
+hy40_256k_r1,Hy4.0-Flash,high_uncapped_256k,M5 Max 128GB,Sushi,262144,12.9,4,36.3,19,26.0,45.0,122.3,,,,false,true,Prior generation baseline R1
+hy40_256k_r2,Hy4.0-Flash,high_uncapped_256k,M5 Max 128GB,Sushi,262144,12.3,4,30.3,15,23.7,47.7,122.4,,,,true,true,Prior generation baseline R2
+hy40_256k_r3,Hy4.0-Flash,high_uncapped_256k,M5 Max 128GB,Sushi,262144,15.1,4,42.6,21,30.1,41.9,134.3,,,,false,true,Prior generation baseline R3
+hy40_256k_r4,Hy4.0-Flash,high_uncapped_256k,M5 Max 128GB,Sushi,262144,20.6,4,35.6,31,45.1,41.0,143.8,,,,true,true,Prior generation baseline R4
